@@ -227,6 +227,7 @@ wss.on('connection', (ws, req) => {
     ws.tok--;
     let m; try { m = JSON.parse(raw); } catch { return; }
     if (!m || typeof m !== 'object') return;
+    if (m.t === 'ping') { try { ws.send(JSON.stringify({ t: 'pong', ts: m.ts })); } catch {} return; }
     try { await handle(ws, m); } catch (e) { console.error(e); }
   });
   ws.on('close', () => dropAuth(ws));
